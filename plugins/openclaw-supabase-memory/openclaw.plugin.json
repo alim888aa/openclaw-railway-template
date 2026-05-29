@@ -1,0 +1,21 @@
+{
+  "id": "openclaw-supabase-memory",
+  "name": "OpenClaw Supabase Memory",
+  "description": "Adds Supabase-backed relationship, project, task, and semantic memory for one OpenClaw agent.",
+  "contracts": {
+    "tools": [
+      "kimi_memory_save",
+      "kimi_memory_search",
+      "kimi_project_upsert",
+      "kimi_task_add",
+      "kimi_task_list"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true
+  }
+}

@@ -11,4 +11,6 @@ fi
 rm -rf /home/linuxbrew/.linuxbrew
 ln -sfn /data/.linuxbrew /home/linuxbrew/.linuxbrew
 
+gosu openclaw node src/install-supabase-memory-plugin.js
+
 exec gosu openclaw node src/server.js
