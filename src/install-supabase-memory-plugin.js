@@ -74,7 +74,7 @@ if (!fs.existsSync(PLUGIN_DIR)) {
 }
 
 try {
-  run("openclaw", ["plugins", "install", "--link", PLUGIN_DIR, "--force"]);
+  run("openclaw", ["plugins", "install", "--link", PLUGIN_DIR]);
   if (ensureConfig()) {
     console.log(`[${PLUGIN_ID}] installed and enabled`);
   } else {
