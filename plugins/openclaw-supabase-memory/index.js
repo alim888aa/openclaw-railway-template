@@ -257,11 +257,18 @@ async function saveMemory({ agentId, sessionKey, values }) {
     },
   ]);
   const memory = memoryRows?.[0];
+  let embeddingStored = false;
+  let embeddingError;
   if (memory?.id) {
-    const vector = await embed(`${values.kind}\n${values.subject}\n${values.body}`);
-    await insertRows("memory_embeddings", [{ memory_id: memory.id, embedding: vector }]);
+    try {
+      const vector = await embed(`${values.kind}\n${values.subject}\n${values.body}`);
+      await insertRows("memory_embeddings", [{ memory_id: memory.id, embedding: vector }]);
+      embeddingStored = true;
+    } catch (err) {
+      embeddingError = String(err);
+    }
   }
-  return memory;
+  return { memory, embeddingStored, embeddingError };
 }
 
 async function searchMemories({ agentId, query, kind, limit }) {
